@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f8" />
+    <meta
+      name="description"
+      content="A calm, personal library of useful YouTube explanations for relaxed revision."
+    />
+    <title>Rewind — Watch. Remember.</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f6f7f8;
+        --surface: #ffffff;
+        --surface-soft: #f0f2f4;
+        --ink: #20252b;
+        --muted: #737b84;
+        --line: #e7eaed;
+        --accent: #d94e42;
+        --accent-soft: #fff0ed;
+        --shadow: 0 10px 30px rgba(27, 36, 45, 0.055);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+      .topbar {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: white;
+        font-size: 16px;
+        font-weight: 800;
+        box-shadow: 0 5px 12px rgba(217, 78, 66, 0.2);
+      }
+      .brand-name {
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: -0.045em;
+      }
+      .brand-tag {
+        color: var(--muted);
+        font-size: 12px;
+        margin-left: 3px;
+        font-weight: 450;
+      }
+      .top-note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 54px 0 34px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 19px;
+        height: 1px;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 14px 0 10px;
+        font-size: clamp(32px, 5vw, 48px);
+        line-height: 1.06;
+        letter-spacing: -0.065em;
+        font-weight: 760;
+      }
+      .hero-copy {
+        margin: 0;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .search-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 180px;
+        max-width: 430px;
+      }
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9aa1a8;
+        pointer-events: none;
+      }
+      .search {
+        width: 100%;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fbfbfc;
+        padding: 0 14px 0 42px;
+        outline: none;
+        color: var(--ink);
+        transition:
+          border-color 0.18s,
+          box-shadow 0.18s;
+      }
+      .search:focus {
+        border-color: #e7a29b;
+        box-shadow: 0 0 0 3px rgba(217, 78, 66, 0.09);
+      }
+      .toolbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .count {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .count strong {
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .filter-button {
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 0 13px;
+        background: white;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+        transition: 0.18s ease;
+      }
+      .filter-button:hover {
+        border-color: #d5dade;
+        color: var(--ink);
+      }
+      .filter-button.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: #f4d2cd;
+      }
+
+      .topic-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 18px 0 28px;
+      }
+      .topic-chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 13px;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        transition: 0.18s ease;
+      }
+      .topic-chip:hover {
+        border-color: #cfd4d9;
+        color: var(--ink);
+      }
+      .topic-chip.active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: white;
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin: 0 0 15px;
+      }
+      .section-heading h2 {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: -0.025em;
+        font-weight: 720;
+      }
+      .section-heading span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        padding-bottom: 58px;
+      }
+      .card {
+        min-width: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(27, 36, 45, 0.025);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+        border-color: #dce0e4;
+      }
+      .thumb-wrap {
+        display: block;
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: #e8eaec;
+        text-decoration: none;
+      }
+      .thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.35s ease;
+      }
+      .card:hover .thumb {
+        transform: scale(1.025);
+      }
+      .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.94);
+        color: var(--accent);
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
+        padding-left: 2px;
+        font-size: 15px;
+      }
+      .card-content {
+        padding: 15px 16px 16px;
+      }
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+      .topic-label {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 5px;
+        padding: 4px 7px;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.025em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .favorite {
+        border: 0;
+        padding: 4px;
+        background: transparent;
+        color: #aab0b6;
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        border-radius: 7px;
+      }
+      .favorite:hover {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .favorite.saved {
+        color: #e0a22c;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.35;
+        letter-spacing: -0.035em;
+        font-weight: 720;
+      }
+      .note {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .subtopic {
+        font-size: 11px;
+        color: #858d95;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .watch-link {
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 750;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .watch-link:hover {
+        color: var(--accent);
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 64px 20px;
+        border: 1px dashed #d9dee2;
+        border-radius: var(--radius);
+        color: var(--muted);
+      }
+      .empty-icon {
+        font-size: 26px;
+        margin-bottom: 11px;
+      }
+      .empty h3 {
+        margin: 0 0 7px;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .empty p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .empty code {
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        padding: 18px 0 26px;
+        color: #9299a0;
+        font-size: 11px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .footer strong {
+        color: #606972;
+        font-weight: 650;
+      }
+
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero {
+          padding-top: 44px;
+        }
+      }
+      @media (max-width: 580px) {
+        .shell {
+          width: min(100% - 30px, 440px);
+        }
+        .topbar {
+          height: 62px;
+        }
+        .top-note {
+          display: none;
+        }
+        .brand-tag {
+          display: none;
+        }
+        .hero {
+          padding: 38px 0 25px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        .hero-copy {
+          font-size: 13px;
+        }
+        .toolbar {
+          padding: 12px;
+          align-items: stretch;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .search-wrap {
+          max-width: none;
+        }
+        .toolbar-right {
+          justify-content: space-between;
+        }
+        .topic-row {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding: 15px 0 23px;
+          margin-right: -15px;
+          scrollbar-width: none;
+        }
+        .topic-row::-webkit-scrollbar {
+          display: none;
+        }
+        .topic-chip {
+          flex: 0 0 auto;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 13px;
+          padding-bottom: 42px;
+        }
+        .card {
+          display: grid;
+          grid-template-columns: 39% minmax(0, 1fr);
+        }
+        .thumb-wrap {
+          aspect-ratio: auto;
+          min-height: 135px;
+          height: 100%;
+        }
+        .play {
+          width: 36px;
+          height: 36px;
+          font-size: 12px;
+        }
+        .card-content {
+          padding: 12px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .card-meta {
+          margin-bottom: 7px;
+        }
+        .card h3 {
+          font-size: 14px;
+        }
+        .note {
+          font-size: 11px;
+          margin-top: 5px;
+        }
+        .card-footer {
+          margin-top: 10px;
+        }
+        .footer {
+          font-size: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#top" aria-label="Rewind home">
+        <span class="brand-mark">↻</span>
+        <span class="brand-name"
+          >rewind<span class="brand-tag"> / your video library</span></span
+        >
+      </a>
+      <div class="top-note">A little learning, whenever you need it.</div>
+    </header>
+
+    <main id="top" class="shell">
+      <section class="hero">
+        <div class="eyebrow">Watch · Remember · Repeat</div>
+        <h1>Good videos.<br />Better recall.</h1>
+        <p class="hero-copy">
+          A personal collection of explanations worth watching again. Pick a
+          topic, press play, and let revision feel less like revision.
+        </p>
+      </section>
+
+      <section class="toolbar" aria-label="Video library controls">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            class="search"
+            id="searchInput"
+            type="search"
+            placeholder="Search topics or videos..."
+            autocomplete="off"
+          />
+        </label>
+        <div class="toolbar-right">
+          <div class="count" id="resultCount"><strong>0</strong> videos</div>
+          <button
+            class="filter-button"
+            id="favoritesToggle"
+            type="button"
+            aria-pressed="false"
+          >
+            ☆ Favorites
+          </button>
+        </div>
+      </section>
+
+      <nav
+        class="topic-row"
+        id="topicFilters"
+        aria-label="Filter by topic"
+      ></nav>
+
+      <section aria-live="polite">
+        <div class="section-heading">
+          <h2 id="sectionTitle">Your collection</h2>
+          <span id="sectionHint"
+            >A library of explanations to come back to</span
+          >
+        </div>
+        <div class="grid" id="videoGrid"></div>
+      </section>
+    </main>
+
+    <footer class="shell footer">
+      <span>Made for curious minds.</span>
+      <span
+        ><strong>rewind</strong> · Your library stays in this page's code.</span
+      >
+    </footer>
+
+    <script>
+      /*
+       * YOUR VIDEO LIBRARY
+       * Add new videos inside the array below. Keep the comma between entries.
+       * Required: topic, subTopic, videoUrl
+       * Optional: title (a clearer display title), note (why you saved it)
+       *
+       * Example:
+       * {
+       *   topic: "Physics",
+       *   subTopic: "Newton's Laws",
+       *   title: "Newton's Laws explained visually",
+       *   videoUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
+       *   note: "A really intuitive explanation"
+       * },
+       */
+      const VIDEO_LIBRARY = [
+        // Add your videos here.
+        {
+          topic: "Physics",
+          subTopic: "Newton's Laws",
+          title: "Newton's Laws explained visually",
+          videoUrl: "https://youtu.be/JlnfaOSgk1U",
+          note: "A really intuitive explanation"
+        }
+      ];
+
+      const grid = document.getElementById("videoGrid");
+      const searchInput = document.getElementById("searchInput");
+      const topicFilters = document.getElementById("topicFilters");
+      const resultCount = document.getElementById("resultCount");
+      const sectionTitle = document.getElementById("sectionTitle");
+      const sectionHint = document.getElementById("sectionHint");
+      const favoritesToggle = document.getElementById("favoritesToggle");
+
+      let activeTopic = "All";
+      let showFavoritesOnly = false;
+      let favorites = new Set();
+      try {
+        favorites = new Set(
+          JSON.parse(localStorage.getItem("rewind-favorites") || "[]"),
+        );
+      } catch (_) {
+        favorites = new Set();
+      }
+
+      function getVideoId(url) {
+        if (!url || typeof url !== "string") return null;
+        try {
+          const parsed = new URL(url.trim());
+          const host = parsed.hostname.replace(/^www\./, "");
+          if (host === "youtu.be")
+            return parsed.pathname.split("/").filter(Boolean)[0] || null;
+          if (host.endsWith("youtube.com") || host === "youtube-nocookie.com") {
+            if (parsed.searchParams.get("v"))
+              return parsed.searchParams.get("v");
+            const parts = parsed.pathname.split("/").filter(Boolean);
+            const marker = parts.findIndex((part) =>
+              ["embed", "shorts", "live"].includes(part),
+            );
+            if (marker >= 0) return parts[marker + 1] || null;
+          }
+        } catch (_) {
+          /* Invalid URL: card will use a neutral thumbnail. */
+        }
+        return null;
+      }
+
+      function safeText(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+
+      function validVideos() {
+        return VIDEO_LIBRARY.filter(
+          (video) => video && video.topic && video.subTopic && video.videoUrl,
+        );
+      }
+
+      function buildTopicFilters(videos) {
+        const topics = [
+          "All",
+          ...new Set(
+            videos
+              .map((video) => video.topic.trim())
+              .filter(Boolean)
+              .sort((a, b) => a.localeCompare(b)),
+          ),
+        ];
+        if (!topics.includes(activeTopic)) activeTopic = "All";
+        topicFilters.innerHTML = topics
+          .map(
+            (topic) => `
+        <button type="button" class="topic-chip ${topic === activeTopic ? "active" : ""}"
+          data-topic="${safeText(topic)}" aria-pressed="${topic === activeTopic}">${safeText(topic)}</button>
+      `,
+          )
+          .join("");
+      }
+
+      function render() {
+        const videos = validVideos();
+        buildTopicFilters(videos);
+        const query = searchInput.value.trim().toLowerCase();
+        const filtered = videos.filter((video) => {
+          const matchesTopic =
+            activeTopic === "All" || video.topic.trim() === activeTopic;
+          const haystack = [
+            video.topic,
+            video.subTopic,
+            video.title,
+            video.note,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          const matchesSearch = !query || haystack.includes(query);
+          const matchesFavorite =
+            !showFavoritesOnly || favorites.has(video.videoUrl);
+          return matchesTopic && matchesSearch && matchesFavorite;
+        });
+
+        resultCount.innerHTML = `<strong>${filtered.length}</strong> ${filtered.length === 1 ? "video" : "videos"}`;
+        sectionTitle.textContent = showFavoritesOnly
+          ? "Your favorites"
+          : activeTopic === "All"
+            ? "Your collection"
+            : activeTopic;
+        sectionHint.textContent = filtered.length
+          ? "Choose something worth revisiting"
+          : "";
+
+        if (!filtered.length) {
+          const isEmptyLibrary = videos.length === 0;
+          grid.innerHTML = isEmptyLibrary
+            ? `
+          <div class="empty">
+            <div class="empty-icon">▶</div>
+            <h3>Your watchlist starts here</h3>
+            <p>Open <code>index.html</code>, find <code>VIDEO_LIBRARY</code>, and add your first video.<br />The example format is right above the array.</p>
+          </div>
+        `
+            : `
+          <div class="empty">
+            <div class="empty-icon">⌕</div>
+            <h3>No videos found</h3>
+            <p>Try another search, choose a different topic, or switch off the favorites filter.</p>
+          </div>
+        `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((video) => {
+            const id = getVideoId(video.videoUrl);
+            const thumbnail = id
+              ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`
+              : "";
+            const title = video.title || video.subTopic;
+            const saved = favorites.has(video.videoUrl);
+            return `
+          <article class="card">
+            <a class="thumb-wrap" href="${safeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Watch ${safeText(title)} on YouTube">
+              ${thumbnail ? `<img class="thumb" src="${thumbnail}" alt="" loading="lazy" onerror="this.style.display='none'" />` : ""}
+              <span class="play" aria-hidden="true">▶</span>
+            </a>
+            <div class="card-content">
+              <div class="card-meta">
+                <span class="topic-label" title="${safeText(video.topic)}">${safeText(video.topic)}</span>
+                <button class="favorite ${saved ? "saved" : ""}" type="button" data-favorite="${safeText(video.videoUrl)}" aria-label="${saved ? "Remove from" : "Add to"} favorites" aria-pressed="${saved}">${saved ? "★" : "☆"}</button>
+              </div>
+              <h3>${safeText(title)}</h3>
+              ${video.note ? `<p class="note">${safeText(video.note)}</p>` : ""}
+              <div class="card-footer">
+                <span class="subtopic">${safeText(video.subTopic)}</span>
+                <a class="watch-link" href="${safeText(video.videoUrl)}" target="_blank" rel="noopener noreferrer">WATCH ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+          })
+          .join("");
+      }
+
+      searchInput.addEventListener("input", render);
+      topicFilters.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-topic]");
+        if (!button) return;
+        activeTopic = button.dataset.topic;
+        render();
+      });
+      favoritesToggle.addEventListener("click", () => {
+        showFavoritesOnly = !showFavoritesOnly;
+        favoritesToggle.classList.toggle("active", showFavoritesOnly);
+        favoritesToggle.setAttribute("aria-pressed", String(showFavoritesOnly));
+        favoritesToggle.textContent = showFavoritesOnly
+          ? "★ Favorites"
+          : "☆ Favorites";
+        render();
+      });
+      grid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-favorite]");
+        if (!button) return;
+        const url = button.dataset.favorite;
+        if (favorites.has(url)) favorites.delete(url);
+        else favorites.add(url);
+        try {
+          localStorage.setItem(
+            "rewind-favorites",
+            JSON.stringify([...favorites]),
+          );
+        } catch (_) {
+          /* Favorites still work for this visit. */
+        }
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
